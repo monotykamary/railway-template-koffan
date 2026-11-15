@@ -4,6 +4,7 @@ Boat-only transport: replay the unchanged Secure cookie only to the exact owned
 worker origin. Live HTTPS validation must instead use a normal cookie jar.
 """
 import json, os, pathlib, urllib.request, urllib.parse, urllib.error, http.cookiejar
+from proof_guard import initial_lists
 base=os.environ['BASE_URL'].rstrip('/'); origin=urllib.parse.urlsplit(base)[:2]
 assert origin[0]=='http' and origin[1], 'this transport adapter is worker-local HTTP only'
 phase=os.environ['SMOKE_PHASE']; state=pathlib.Path(os.environ['SUPERCOMPUTER_OUTPUT_DIR'])/'koffan-seed.json'
@@ -37,7 +38,7 @@ cookies=[c for c in jar if c.name=='session']; assert len(cookies)==1
 cookie=cookies[0]; assert cookie.secure and cookie.has_nonstandard_attr('HttpOnly') and cookie.path=='/'
 assert cookie._rest.get('SameSite')=='Lax', 'cookie attributes must remain unchanged'
 cookie_header=cookie.name+'='+cookie.value
-_,text,_=request('/lists?format=json'); lists=json.loads(text);name='Railway original persistent groceries'
+_,text,_=request('/lists?format=json'); lists=initial_lists(json.loads(text),phase,state.exists());name='Railway original persistent groceries'
 if phase=='boot':
     assert not state.exists() and not any(x['name']==name for x in lists), 'boot must be pristine'
     assert request('/lists',{'name':name,'icon':'cart'})[0]==200
