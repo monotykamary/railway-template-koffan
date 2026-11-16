@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://railway.app/new/template?template=https://github.com/PanSalut/Koffan"><img src="https://railway.app/button.svg" alt="Deploy on Railway" height="32"></a>
+  <a href="https://railway.com/deploy/koffan?referralCode=ZqgrJ0"><img src="https://railway.com/button.svg" alt="Deploy on Railway" height="32"></a>
   &nbsp;
   <a href="https://render.com/deploy?repo=https://github.com/PanSalut/Koffan"><img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Render" height="32"></a>
   &nbsp;
@@ -20,6 +20,14 @@
 </p>
 
 ---
+
+## Railway template maintenance
+
+This wrapper preserves upstream Koffan **2.17.0**, its MIT license and application lockfiles. The verified maintenance source is [`62747a0`](https://github.com/monotykamary/railway-template-koffan/tree/62747a0498f19f1c34f62dbccd5c037d05e8fdf8): Go **1.26.11** builds the application, the CSS builder is pinned by digest, and the runtime is Alpine **3.23.8** with distribution security updates. See [TEMPLATE_README.md](TEMPLATE_README.md) for Railway topology and limitations.
+
+The template runs one service with shared-password authentication, generated `APP_PASSWORD`, public HTTPS on service port **80**, and SQLite at `/data/shopping.db`. Read your generated password from Railway variables, sign in, and keep the `/data` volume attached. Back up the database and preserve the password/volume before updates. The app's baked-in default port is overridden by the template's `PORT`.
+
+Maintenance validation covers authenticated shopping-list behavior, original-record persistence through upgrade/redeployment, negative inputs, and complete phase log reviews. It does not certify multi-user mode, external webhooks, token REST integrations, or offline installation. The upstream feature descriptions below are retained for reference; those features may require additional setup. No permanent demo or external database is supplied.
 
 ## Screenshots
 
